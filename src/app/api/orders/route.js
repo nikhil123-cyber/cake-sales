@@ -107,3 +107,117 @@ export async function GET() {
     );
   }
 }
+export async function PUT(request) {
+  try {
+    const body = await request.json();
+
+    const {
+      id,
+      buyerName,
+      unitId,
+      quantity400,
+      quantity800,
+      paid
+    } = body;
+
+    const orderId = Number(id);
+const cleanName = buyerName?.trim();
+const cleanUnitId = Number(unitId);
+const qty400 = Number(quantity400);
+const qty800 = Number(quantity800);
+
+if (
+  !Number.isInteger(orderId) ||
+  orderId <= 0 ||
+  !cleanName ||
+  !Number.isInteger(cleanUnitId) ||
+  cleanUnitId <= 0
+) {
+  return Response.json(
+    { message: "Invalid order details" },
+    { status: 400 }
+  );
+}
+
+if (
+  !Number.isInteger(qty400) ||
+  !Number.isInteger(qty800) ||
+  qty400 < 0 ||
+  qty800 < 0 ||
+  qty400 > 50 ||
+  qty800 > 50 ||
+  (qty400 === 0 && qty800 === 0)
+) {
+  return Response.json(
+    { message: "Enter valid cake quantities" },
+    { status: 400 }
+  );
+}
+
+const [existingOrder] = await pool.execute(
+  "SELECT id FROM orders WHERE id = ?",
+  [orderId]
+);
+
+if (existingOrder.length === 0) {
+  return Response.json(
+    { message: "Order not found" },
+    { status: 404 }
+  );
+}
+const [sizes] = await pool.execute(
+  "SELECT id, label, price FROM cake_sizes"
+);
+
+const cake400 = sizes.find(
+  (size) => size.label === "400 g"
+);
+
+const cake800 = sizes.find(
+  (size) => size.label === "800 g"
+);
+if (qty400 > 0 && !cake400) {
+  return Response.json(
+    { message: "400 g cake price not found" },
+    { status: 400 }
+  );
+}
+
+if (qty800 > 0 && !cake800) {
+  return Response.json(
+    { message: "800 g cake price not found" },
+    { status: 400 }
+  );
+}
+await pool.execute(
+  `UPDATE orders
+   SET
+     buyer_name = ?,
+     unit_id = ?,
+     quantity_400 = ?,
+     quantity_800 = ?,
+     paid = ?
+   WHERE id = ?`,
+  [
+    cleanName,
+    cleanUnitId,
+    qty400,
+    qty800,
+    paid === true,
+    orderId
+  ]
+);
+
+return Response.json(
+  { message: "Order updated successfully" },
+  { status: 200 }
+);
+  } catch (error) {
+    console.error("Update order error:", error);
+
+    return Response.json(
+      { message: "Could not update order" },
+      { status: 500 }
+    );
+  }
+}
