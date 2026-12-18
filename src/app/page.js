@@ -12,6 +12,29 @@ export default function Home() {
 const [quantity400, setQuantity400] = useState(0);
 const [quantity800, setQuantity800] = useState(0);
 const [paid, setPaid] = useState(false);
+const [orders, setOrders] = useState([]);
+const [searchTerm, setSearchTerm] = useState("");
+const [paymentFilter, setPaymentFilter] = useState("all");
+
+const filteredOrders = orders.filter((order) => {
+  const matchesSearch = order.buyer_name
+    .toLowerCase()
+    .includes(searchTerm.toLowerCase());
+
+  const matchesPayment =
+    paymentFilter === "all" ||
+    (paymentFilter === "paid" && order.paid === 1) ||
+    (paymentFilter === "unpaid" && order.paid === 0);
+
+  return matchesSearch && matchesPayment;
+});
+
+async function fetchOrders() {
+  const response = await fetch("/api/orders");
+  const data = await response.json();
+
+  setOrders(data);
+}
 
 async function handleSubmit() {
 
@@ -33,6 +56,7 @@ const data = await response.json();
 
 if (response.ok) {
   alert("Order saved successfully!");
+  fetchOrders();
 setBuyerName("");
 setSelectedUnit("");
 setQuantity400(0);
@@ -70,6 +94,8 @@ const sizeData = await sizeResponse.json();
 
 setCakeSizes(sizeData);
   }
+
+  fetchOrders();
 
   fetchUnits();
 }, []);
@@ -158,6 +184,32 @@ setCakeSizes(sizeData);
 <button onClick={handleSubmit}>
   Save Order
 </button>
+<h2>All Orders</h2>
+
+<input
+  type="text"
+  placeholder="Search by buyer name..."
+  value={searchTerm}
+  onChange={(e) => setSearchTerm(e.target.value)}
+/>
+
+{orders.map((order) => (
+  <div key={order.id}>
+    <p>Buyer: {order.buyer_name}</p>
+    <p>Unit: {order.unit_name}</p>
+    <p>400 g: {order.quantity_400}</p>
+    <p>800 g: {order.quantity_800}</p>
+    <p>Status: {order.paid ? "Paid" : "Unpaid"}</p>
+    <p>
+  Amount: ₹
+  {(
+    order.quantity_400 * order.price_400_at_sale +
+    order.quantity_800 * order.price_800_at_sale
+  ).toFixed(2)}
+</p>
+    <hr />
+  </div>
+))}
 
     </main>
   );

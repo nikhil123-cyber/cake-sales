@@ -7,6 +7,7 @@ export async function POST(request) {
     const unitId = Number(body.unitId);
    const quantity400 = Number(body.quantity400);
    const quantity800 = Number(body.quantity800);
+   const paid = body.paid === true;
 
    if (!buyerName || !Number.isInteger(unitId) || unitId <= 0) {
   return Response.json(
@@ -35,11 +36,11 @@ const [sizes] = await pool.execute(
 );
 
 const cake400 = sizes.find(
-  (size) => Number(size.label) === "400 g"
+  (size) => size.label === "400 g"
 );
 
 const cake800 = sizes.find(
-  (size) => Number(size.label) === "800 g"
+  (size) => size.label === "800 g"
 );
 
 if (quantity400 > 0 && !cake400) {
@@ -61,21 +62,23 @@ const price800 = cake800 ? cake800.price : 0;
 
  await pool.execute(
   `INSERT INTO orders (
-    unit_id,
-    buyer_name,
-    quantity_400,
-    quantity_800,
-    price_400_at_sale,
-    price_800_at_sale
-  )
-  VALUES (?, ?, ?, ?, ?, ?)`,
+  unit_id,
+  buyer_name,
+  quantity_400,
+  quantity_800,
+  price_400_at_sale,
+  price_800_at_sale,
+  paid
+)
+VALUES (?, ?, ?, ?, ?, ?, ?)`,
   [
     unitId,
     buyerName,
     quantity400,
     quantity800,
     price400,
-    price800
+    price800,
+    paid
   ]
 );
 
@@ -83,5 +86,24 @@ const price800 = cake800 ? cake800.price : 0;
   } catch (error) {
     console.error("Order error:", error);
     return Response.json({ message: "Could not add order" }, { status: 500 });
+  }
+}
+export async function GET() {
+  try {
+   const [orders] = await pool.execute(
+  `SELECT orders.*, units.name AS unit_name
+   FROM orders
+   JOIN units ON orders.unit_id = units.id
+   ORDER BY orders.id DESC`
+);
+
+    return Response.json(orders);
+  } catch (error) {
+    console.error("Fetch orders error:", error);
+
+    return Response.json(
+      { message: "Failed to fetch orders" },
+      { status: 500 }
+    );
   }
 }
