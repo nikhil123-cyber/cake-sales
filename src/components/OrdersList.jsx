@@ -49,6 +49,14 @@ export default function OrdersList({
       {filteredOrders.length === 0 && (
         <p className="text-center text-gray-500 py-8">No orders found.</p>
       )}
+      <a
+  href={unitFilter ? `/api/bills?unit=${unitFilter}` : "/api/bills"}
+  target="_blank"
+  rel="noopener noreferrer"
+  className="block text-center mb-4 py-3 bg-[#174b35] text-white font-semibold rounded-xl active:bg-[#103b29]"
+>
+  {unitFilter ? "Download this unit's bills (PDF)" : "Download all bills (PDF)"}
+</a>
 
       {filteredOrders.map((order) => (
         <div
@@ -105,6 +113,14 @@ export default function OrdersList({
             >
               Edit
             </button>
+            <a
+  href={`/api/bill/${order.id}`}
+  target="_blank"
+  rel="noopener noreferrer"
+  className="px-5 py-2 bg-[#faf7f0] border border-[#e8dfc9] text-[#174b35] font-semibold rounded-lg active:bg-[#f1e9d6]"
+>
+  Bill
+</a>
           </div>
         </div>
       ))}
