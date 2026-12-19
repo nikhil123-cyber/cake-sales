@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 
 import { useEffect, useState } from "react";
 import BottomNav from "../components/BottomNav";
@@ -122,20 +123,60 @@ export default function Home() {
     fetchOrders();
     loadData();
   }, []);
+  async function handleMarkPaid(order) {
+  const response = await fetch("/api/orders", {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      id: order.id,
+      buyerName: order.buyer_name,
+      unitId: Number(order.unit_id),
+      quantity400: Number(order.quantity_400),
+      quantity800: Number(order.quantity_800),
+      paid: true,
+    }),
+  });
+
+  if (response.ok) {
+    fetchOrders();
+  } else {
+    alert("Could not mark as paid");
+  }
+}
 
   return (
     <main className="min-h-screen bg-[#f5f7f4] text-[#26352c] pb-24">
       <header className="bg-[#174b35] text-white px-6 py-8 rounded-b-2xl shadow-lg">
-        <div className="max-w-xl mx-auto">
-          <p className="text-[#d4ad55] text-sm font-semibold tracking-widest uppercase">
-            Christmas Celebration 2026
-          </p>
-          <h1 className="text-3xl font-bold mt-2">Christmas Cake Sale 🎄☃️</h1>
-          <p className="text-green-100 mt-2">
-            Spreading joy, love and sweetness this Christmas.
-          </p>
-        </div>
-      </header>
+  <div className="max-w-xl mx-auto flex items-start justify-between gap-4">
+    {/* Left: heading text */}
+    <div>
+      <p className="text-[#d4ad55] text-sm font-semibold tracking-widest uppercase">
+        Christmas Celebration 2026
+      </p>
+      <h1 className="text-2xl sm:text-3xl font-bold mt-2">
+        Christmas Cake Sale 🎄☃️
+      </h1>
+      <p className="text-green-100 mt-2">
+        Spreading joy, love and sweetness this Christmas.
+      </p>
+    </div>
+
+    {/* Right: logo + parish name */}
+    <div className="flex flex-col items-center text-center shrink-0 w-24">
+      <Image
+        src="/logo.png.jpeg"
+        alt="Mother Teresa Parish logo"
+        width={56}
+        height={56}
+        className="h-14 w-14 rounded-full bg-white p-1 object-contain"
+        priority
+      />
+      <p className="mt-2 text-[10px] font-bold tracking-wide uppercase leading-tight">
+        Mother Teresa Parish
+      </p>
+    </div>
+  </div>
+</header>
 
       <div className="max-w-xl mx-auto px-4 py-6">
         {tab === "add" && (
@@ -159,17 +200,20 @@ export default function Home() {
             onCancel={resetForm}
           />
         )}
-
-        {tab === "orders" && (
-          <OrdersList
-            filteredOrders={filteredOrders}
-            searchTerm={searchTerm}
-            setSearchTerm={setSearchTerm}
-            paymentFilter={paymentFilter}
-            setPaymentFilter={setPaymentFilter}
-            onEdit={handleEdit}
-          />
-        )}
+{tab === "orders" && (
+  <OrdersList
+    filteredOrders={filteredOrders}
+    units={units}
+    unitFilter={unitFilter}
+    setUnitFilter={setUnitFilter}
+    searchTerm={searchTerm}
+    setSearchTerm={setSearchTerm}
+    paymentFilter={paymentFilter}
+    setPaymentFilter={setPaymentFilter}
+    onEdit={handleEdit}
+    onMarkPaid={handleMarkPaid}
+  />
+)}
 
        {tab === "summary" && (
   <Summary orders={orders} totalCakesSold={totalCakesSold} units={units} />
