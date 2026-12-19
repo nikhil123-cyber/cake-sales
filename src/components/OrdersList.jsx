@@ -1,7 +1,7 @@
 export default function OrdersList({
   filteredOrders,
-  units,         
-  unitFilter,     
+  units = [],         
+  unitFilter = "",      
   setUnitFilter,  
   searchTerm,
   setSearchTerm,

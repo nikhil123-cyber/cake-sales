@@ -20,19 +20,23 @@ export default function Home() {
   const [editingOrderId, setEditingOrderId] = useState(null);
   const [searchTerm, setSearchTerm] = useState("");
   const [paymentFilter, setPaymentFilter] = useState("all");
+  const [unitFilter, setUnitFilter] = useState("");
 
-  const filteredOrders = orders.filter((order) => {
-    const matchesSearch = order.buyer_name
-      .toLowerCase()
-      .includes(searchTerm.toLowerCase());
+ const filteredOrders = orders.filter((order) => {
+  const matchesSearch = order.buyer_name
+    .toLowerCase()
+    .includes(searchTerm.toLowerCase());
 
-    const matchesPayment =
-      paymentFilter === "all" ||
-      (paymentFilter === "paid" && Number(order.paid) === 1) ||
-      (paymentFilter === "unpaid" && Number(order.paid) === 0);
+  const matchesPayment =
+    paymentFilter === "all" ||
+    (paymentFilter === "paid" && Number(order.paid) === 1) ||
+    (paymentFilter === "unpaid" && Number(order.paid) === 0);
 
-    return matchesSearch && matchesPayment;
-  });
+  const matchesUnit =
+    !unitFilter || String(order.unit_id) === String(unitFilter);
+
+  return matchesSearch && matchesPayment && matchesUnit;
+});
 
   const totalCakesSold = orders.reduce(
     (total, order) =>
