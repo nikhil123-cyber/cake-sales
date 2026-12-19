@@ -167,9 +167,9 @@ export default function Home() {
           />
         )}
 
-        {tab === "summary" && (
-          <Summary orders={orders} totalCakesSold={totalCakesSold} />
-        )}
+       {tab === "summary" && (
+  <Summary orders={orders} totalCakesSold={totalCakesSold} units={units} />
+)}
       </div>
 
       <BottomNav tab={tab} setTab={setTab} />

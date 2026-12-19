@@ -1,10 +1,14 @@
 export default function OrdersList({
   filteredOrders,
+  units,         
+  unitFilter,     
+  setUnitFilter,  
   searchTerm,
   setSearchTerm,
   paymentFilter,
   setPaymentFilter,
   onEdit,
+  onMarkPaid,
 }) {
   return (
     <section>
@@ -19,6 +23,18 @@ export default function OrdersList({
         onChange={(e) => setSearchTerm(e.target.value)}
         className="w-full px-4 py-3 border border-gray-300 rounded-xl bg-white outline-none focus:ring-2 focus:ring-[#174b35] transition"
       />
+      <select
+  value={unitFilter}
+  onChange={(e) => setUnitFilter(e.target.value)}
+  className="w-full mt-3 px-4 py-3 text-base border border-gray-300 rounded-xl bg-white outline-none focus:ring-2 focus:ring-[#174b35] transition"
+>
+  <option value="">All units</option>
+  {units.map((unit) => (
+    <option key={unit.id} value={unit.id}>
+      {unit.name}
+    </option>
+  ))}
+</select>
 
       <select
         value={paymentFilter}
@@ -73,6 +89,15 @@ export default function OrdersList({
             >
               {Number(order.paid) === 1 ? "Paid" : "Unpaid"}
             </span>
+
+            {Number(order.paid) !== 1 && (
+  <button
+    onClick={() => onMarkPaid(order)}
+    className="px-5 py-2 bg-[#174b35] text-white font-semibold rounded-lg active:bg-[#103b29]"
+  >
+    Mark paid
+  </button>
+)}
 
             <button
               onClick={() => onEdit(order)}
