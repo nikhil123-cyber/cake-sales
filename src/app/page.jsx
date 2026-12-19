@@ -146,32 +146,32 @@ export default function Home() {
 
   return (
     <main className="min-h-screen bg-[#f5f7f4] text-[#26352c] pb-24">
-      <header className="bg-[#174b35] text-white px-6 py-8 rounded-b-2xl shadow-lg">
-  <div className="max-w-xl mx-auto flex items-start justify-between gap-4">
-    {/* Left: heading text */}
-    <div>
-      <p className="text-[#d4ad55] text-sm font-semibold tracking-widest uppercase">
+   <header className="bg-[#174b35] text-white py-6 rounded-b-3xl shadow-lg border-b-4 border-[#d4ad55]">
+  <div className="max-w-xl mx-auto px-4 flex items-center justify-between gap-4">
+    {/* Left: heading */}
+    <div className="min-w-0">
+      <p className="text-[#d4ad55] text-xs sm:text-sm font-semibold tracking-widest uppercase">
         Christmas Celebration 2026
       </p>
-      <h1 className="text-2xl sm:text-3xl font-bold mt-2">
-        Christmas Cake Sale 🎄☃️
+      <h1 className="text-2xl font-bold mt-1 leading-tight">
+        Christmas Cake Distribution 🎄
       </h1>
-      <p className="text-green-100 mt-2">
+      <p className="text-green-100 text-sm mt-1">
         Spreading joy, love and sweetness this Christmas.
       </p>
     </div>
 
     {/* Right: logo + parish name */}
-    <div className="flex flex-col items-center text-center shrink-0 w-24">
+    <div className="flex flex-col items-center text-center shrink-0 w-32 pl-4 border-l border-white/20">
       <Image
         src="/logo.png.jpeg"
         alt="Mother Teresa Parish logo"
-        width={56}
-        height={56}
-        className="h-14 w-14 rounded-full bg-white p-1 object-contain"
+        width={80}
+        height={80}
+        className="h-20 w-20 rounded-full bg-white p-1 ring-2 ring-[#d4ad55] object-contain"
         priority
       />
-      <p className="mt-2 text-[10px] font-bold tracking-wide uppercase leading-tight">
+      <p className="mt-2 text-xs font-bold tracking-wide uppercase leading-tight">
         Mother Teresa Parish
       </p>
     </div>
