@@ -30,6 +30,9 @@ const options = {
   lengthChange: false,
   pageLength: 25,
   order: [],          
+  createdRow: (row, order) => {
+  if (Number(order.paid) !== 1) row.style.background = "#fef2f2";
+},
 };
 
 export default function OrdersList({
@@ -103,7 +106,7 @@ export default function OrdersList({
   {unitFilter ? "Download this unit's bills (PDF)" : "Download all bills (PDF)"}
 </a>
       <div className="bg-white text-black rounded-xl p-2 text-sm overflow-x-auto">
-        <DataTable data={filteredOrders} columns={columns}  slots={slots} options={options}/>
+        <DataTable data={filteredOrders} columns={columns}  slots={slots} options={options} className="cell-border stripe "/>
       </div>
     
     </section>
