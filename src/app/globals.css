@@ -28,19 +28,18 @@ body {
 
 .dt-buttons {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start !important;
   width: 100%;
   margin-bottom: 8px;
 }
 
 .dt-buttons .dt-button {
-  width: 100%;
+  width: auto;
   margin: 0;
-  padding: 10px;
-  text-align: center;
+  padding: 8px 14px;
   font-weight: 600;
   color: white !important;
   background: #174b35 !important;
   border: none !important;
-  border-radius: 12px;
+  border-radius: 10px;
 }
