@@ -23,6 +23,7 @@ const columns = [
     },
   },
     { title: "Actions", data: null, name: "actions", orderable: false, defaultContent: "" },
+      { title: "Bill", data: null, name: "bill", orderable: false, defaultContent: "" },
 ];
 const options = {
     
@@ -43,21 +44,23 @@ export default function OrdersList({
   onEdit,
   onMarkPaid,
 }) {
-    const slots = {
+      const slots = {
     actions: (data, order) => (
-      <div className="flex flex-col gap-1 text-center">
+      <div className="flex flex-col gap-3 text-center">
         {Number(order.paid) !== 1 && (
-          <button onClick={() => onMarkPaid(order)} className="px-3 py-1 rounded-lg bg-[#174b35] text-white">
+          <button onClick={() => onMarkPaid(order)} className="px-3 py-2 rounded-lg bg-[#174b35] text-white whitespace-nowrap">
             Mark paid
           </button>
         )}
-        <button onClick={() => onEdit(order)} className="px-3 py-1 rounded-lg border">
+        <button onClick={() => onEdit(order)} className="px-3 py-2 rounded-lg border">
           Edit
         </button>
-        <a href={`/api/bill/${order.id}`} target="_blank" rel="noopener noreferrer" className="px-3 py-1 rounded-lg border">
-          Bill
-        </a>
       </div>
+    ),
+    bill: (data, order) => (
+      <a href={`/api/bill/${order.id}`} target="_blank" rel="noopener noreferrer" className="inline-block px-3 py-2 rounded-lg border">
+        Bill
+      </a>
     ),
   };
   return (
