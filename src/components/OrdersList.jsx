@@ -46,7 +46,7 @@ export default function OrdersList({
 }) {
       const slots = {
     actions: (data, order) => (
-      <div className="flex flex-col gap-3 text-center">
+      <div className="flex flex-col gap-1 text-center">
         {Number(order.paid) !== 1 && (
           <button onClick={() => onMarkPaid(order)} className="px-2 py-1 rounded-lg bg-[#174b35] text-white whitespace-nowrap">
             Mark paid
