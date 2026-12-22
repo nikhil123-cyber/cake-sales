@@ -48,17 +48,17 @@ export default function OrdersList({
     actions: (data, order) => (
       <div className="flex flex-col gap-3 text-center">
         {Number(order.paid) !== 1 && (
-          <button onClick={() => onMarkPaid(order)} className="px-3 py-2 rounded-lg bg-[#174b35] text-white whitespace-nowrap">
+          <button onClick={() => onMarkPaid(order)} className="px-2 py-1 rounded-lg bg-[#174b35] text-white whitespace-nowrap">
             Mark paid
           </button>
         )}
-        <button onClick={() => onEdit(order)} className="px-3 py-2 rounded-lg border">
+        <button onClick={() => onEdit(order)} className="px-2 py-1 rounded-lg border">
           Edit
         </button>
       </div>
     ),
     bill: (data, order) => (
-      <a href={`/api/bill/${order.id}`} target="_blank" rel="noopener noreferrer" className="inline-block px-3 py-2 rounded-lg border">
+      <a href={`/api/bill/${order.id}`} target="_blank" rel="noopener noreferrer" className="inline-block px-2 py-1 rounded-lg border">
         Bill
       </a>
     ),
