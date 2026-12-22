@@ -3,8 +3,13 @@
 import DataTable from "datatables.net-react";
 import DT from "datatables.net-dt";
 import "datatables.net-dt/css";
+import "datatables.net-buttons-dt";
+import "datatables.net-buttons/js/buttons.html5.mjs";
+import "datatables.net-buttons-dt/css";
+import JSZip from "jszip";
 
 DataTable.use(DT);
+DT.Buttons.jszip(JSZip);
 
 const columns = [
   { title: "Buyer", data: "buyer_name", render: DT.render.text() },
@@ -32,7 +37,26 @@ const options = {
   order: [],          
   createdRow: (row, order) => {
   if (Number(order.paid) !== 1) row.style.background = "#fef2f2";
+
+  
 },
+
+  layout: {
+    topStart: {
+      buttons: [
+        {
+          extend: "excelHtml5",
+          text: "Download Excel",
+          title: "Christmas Cake Orders 2026",
+          exportOptions: {
+            columns: [0, 1, 2, 3, 4, 5],
+            orthogonal: "export",
+          },
+        },
+      ],
+    },
+  },
+
 };
 
 export default function OrdersList({
