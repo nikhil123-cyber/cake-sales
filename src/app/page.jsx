@@ -147,7 +147,7 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-[#f5f7f4] text-[#26352c] pb-24">
    <header className="bg-[#174b35] text-white py-6 rounded-b-3xl shadow-lg border-b-4 border-[#d4ad55]">
-  <div className="max-w-xl mx-auto px-4 flex items-center justify-between gap-4">
+  <div className="max-w-6xl mx-auto px-4 flex items-center justify-between gap-4">
     {/* Left: heading */}
     <div className="min-w-0">
       <p className="text-[#d4ad55] text-xs sm:text-sm font-semibold tracking-widest uppercase">
@@ -178,7 +178,7 @@ export default function Home() {
   </div>
 </header>
 
-      <div className="max-w-xl mx-auto px-4 py-6">
+      <div className="max-w-6xlmx-auto px-4 py-6">
         {tab === "add" && (
           <AddOrder
             units={units}

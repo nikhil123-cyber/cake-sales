@@ -61,7 +61,7 @@ const perUnit = units.map((unit) => {
   </div>
 </div>
 
-      <div className="grid grid-cols-1 gap-5">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
         <div className="bg-white p-6 rounded-2xl shadow-md border-l-4 border-[#a32332]">
           <p className="text-gray-500 text-sm">400 g Cakes Sold</p>
           <h3 className="text-3xl font-bold text-[#a32332] mt-2">{total400}</h3>

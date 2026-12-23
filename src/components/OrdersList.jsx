@@ -100,11 +100,11 @@ export default function OrdersList({
         All Cake Orders 📋
       </h2>
 
-      
+       <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
       <select
   value={unitFilter}
   onChange={(e) => setUnitFilter(e.target.value)}
-  className="w-full mt-3 px-4 py-3 text-base border border-gray-300 rounded-xl bg-white outline-none focus:ring-2 focus:ring-[#174b35] transition"
+  className="w-full  px-4 py-3 text-base border border-gray-300 rounded-xl bg-white outline-none focus:ring-2 focus:ring-[#174b35] transition"
 >
   <option value="">All units</option>
   {units.map((unit) => (
@@ -117,12 +117,13 @@ export default function OrdersList({
       <select
         value={paymentFilter}
         onChange={(e) => setPaymentFilter(e.target.value)}
-        className="w-full mt-3 mb-5 px-4 py-3 border border-gray-300 rounded-xl bg-white outline-none focus:ring-2 focus:ring-[#174b35] transition"
+        className="w-full  px-4 py-3 border border-gray-300 rounded-xl bg-white outline-none focus:ring-2 focus:ring-[#174b35] transition"
       >
         <option value="all">All Orders</option>
         <option value="paid">Paid</option>
         <option value="unpaid">Unpaid</option>
       </select>
+      </div>
 
       
       <a

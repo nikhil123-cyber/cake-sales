@@ -21,12 +21,13 @@ export default function AddOrder({
   onCancel,
 }) {
   return (
-    <section className="bg-white p-6 rounded-2xl shadow-md border border-gray-100">
+    
+   <section className="bg-white p-6 rounded-2xl shadow-md border border-gray-100">
       <h2 className="text-2xl font-bold text-[#174b35] mb-6">
         {editingOrderId ? "Edit Order ✏️" : "Record Cake Purchases 🎂"}
       </h2>
-
-      <div className="mb-5">
+       <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
+      <div >
         <label htmlFor="buyerName" className="block text-sm font-semibold text-gray-700">
           Buyer Name
         </label>
@@ -40,7 +41,7 @@ export default function AddOrder({
         />
       </div>
 
-      <div className="mb-5">
+      <div >
         <label htmlFor="unit" className="block text-sm font-semibold text-gray-700">
           Select Unit
         </label>
@@ -58,8 +59,9 @@ export default function AddOrder({
           ))}
         </select>
       </div>
-
-      <div className="mb-5">
+      </div>
+<div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
+      <div>
         <label htmlFor="quantity400" className="block text-sm font-semibold text-gray-700">
           400 g Quantity
         </label>
@@ -73,7 +75,7 @@ export default function AddOrder({
         />
       </div>
 
-      <div className="mb-5">
+      <div >
         <label htmlFor="quantity800" className="block text-sm font-semibold text-gray-700">
           800 g Quantity
         </label>
@@ -86,7 +88,8 @@ export default function AddOrder({
           className={inputClass}
         />
       </div>
-
+      </div>
+      
       <div className="mt-6 p-5 bg-[#faf7f0] rounded-xl border border-[#e8dfc9]">
         <h3 className="text-lg font-bold text-[#174b35] mb-4">Price Summary</h3>
 
