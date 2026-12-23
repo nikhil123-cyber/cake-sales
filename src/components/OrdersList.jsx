@@ -7,6 +7,8 @@ import "datatables.net-buttons-dt";
 import "datatables.net-buttons/js/buttons.html5.mjs";
 import "datatables.net-buttons-dt/css";
 import JSZip from "jszip";
+import "datatables.net-fixedcolumns-dt";
+import "datatables.net-fixedcolumns-dt/css";
 
 DataTable.use(DT);
 DT.Buttons.jszip(JSZip);
@@ -56,6 +58,8 @@ const options = {
       ],
     },
   },
+  scrollX: true,            
+fixedColumns: { start: 1 },
 
 };
 
@@ -129,7 +133,7 @@ export default function OrdersList({
 >
   {unitFilter ? "Download this unit's bills (PDF)" : "Download all bills (PDF)"}
 </a>
-      <div className="bg-white text-black rounded-xl p-2 text-sm overflow-x-auto">
+      <div className="bg-white text-black rounded-xl p-2 text-sm">
         <DataTable data={filteredOrders} columns={columns}  slots={slots} options={options} className="cell-border stripe "/>
       </div>
     
