@@ -221,3 +221,25 @@ return Response.json(
     );
   }
 }
+
+export async function DELETE(request) {
+  try {
+    const { searchParams } = new URL(request.url);
+    const orderId = Number(searchParams.get("id"));
+
+    if (!Number.isInteger(orderId) || orderId <= 0) {
+      return Response.json({ message: "Invalid order id" }, { status: 400 });
+    }
+
+    const [result] = await pool.execute("DELETE FROM orders WHERE id = ?", [orderId]);
+
+    if (result.affectedRows === 0) {
+      return Response.json({ message: "Order not found" }, { status: 404 });
+    }
+
+    return Response.json({ message: "Order deleted" });
+  } catch (error) {
+    console.error("Delete order error:", error);
+    return Response.json({ message: "Could not delete order" }, { status: 500 });
+  }
+}

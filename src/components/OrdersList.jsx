@@ -74,6 +74,7 @@ export default function OrdersList({
   setPaymentFilter,
   onEdit,
   onMarkPaid,
+  onDelete
 }) {
       const slots = {
     actions: (data, order) => (
@@ -86,6 +87,9 @@ export default function OrdersList({
         <button onClick={() => onEdit(order)} className="px-2 py-1 rounded-lg border">
           Edit
         </button>
+        <button onClick={() => onDelete(order)} className=" px-2 py-1 rounded-lg border border-red-300 text-red-700">
+       Delete
+       </button>
       </div>
     ),
     bill: (data, order) => (

@@ -144,6 +144,17 @@ export default function Home() {
   }
 }
 
+  async function handleDelete(order) {
+    if (!confirm(`Delete ${order.buyer_name}'s order? This cannot be undone.`)) return;
+
+    const response = await fetch(`/api/orders?id=${order.id}`, { method: "DELETE" });
+
+    if (response.ok) {
+      fetchOrders();
+    } else {
+      alert("Could not delete order");
+    }
+  }
   return (
     <main className="min-h-screen bg-[#f5f7f4] text-[#26352c] pb-24">
    <header className="bg-[#174b35] text-white py-6 rounded-b-3xl shadow-lg border-b-4 border-[#d4ad55]">
@@ -198,6 +209,7 @@ export default function Home() {
             handleSubmit={handleSubmit}
             editingOrderId={editingOrderId}
             onCancel={resetForm}
+            
           />
         )}
 {tab === "orders" && (
@@ -212,6 +224,7 @@ export default function Home() {
     setPaymentFilter={setPaymentFilter}
     onEdit={handleEdit}
     onMarkPaid={handleMarkPaid}
+        onDelete={handleDelete}
   />
 )}
 
