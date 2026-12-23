@@ -88,7 +88,7 @@ export default function OrdersList({
           Edit
         </button>
         <button onClick={() => onDelete(order)} className=" px-2 py-1 rounded-lg border border-red-300 text-red-700">
-       Delete
+       🗑️ Delete
        </button>
       </div>
     ),
