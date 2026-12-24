@@ -1,0 +1,33 @@
+CREATE TABLE cake_sizes (
+  id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  label VARCHAR(50) NOT NULL,
+  price DECIMAL(10,2) NOT NULL
+);
+
+CREATE TABLE units (
+  id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100) NOT NULL UNIQUE
+);
+
+CREATE TABLE orders (
+  id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  unit_id INT NOT NULL,
+  buyer_name VARCHAR(100) NOT NULL,
+  size_id INT DEFAULT NULL,
+  quantity INT NOT NULL DEFAULT 1,
+  price_at_sale DECIMAL(10,2) DEFAULT NULL,
+  paid TINYINT(1) NOT NULL DEFAULT 0,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  quantity_400 INT NOT NULL DEFAULT 0,
+  quantity_800 INT NOT NULL DEFAULT 0,
+  price_400_at_sale DECIMAL(10,2) NOT NULL DEFAULT 0,
+  price_800_at_sale DECIMAL(10,2) NOT NULL DEFAULT 0,
+  FOREIGN KEY (unit_id) REFERENCES units (id),
+  FOREIGN KEY (size_id) REFERENCES cake_sizes (id)
+);
+
+INSERT INTO cake_sizes (id, label, price) VALUES
+  (1, '800 g', 470.00),
+  (2, '400 g', 260.00);
+
+INSERT INTO units (name) VALUES ('St Peter'), ('Test Unit');

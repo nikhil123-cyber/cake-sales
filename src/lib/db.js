@@ -7,10 +7,10 @@ const pool = mysql.createPool({
   password: process.env.DB_PASSWORD,
   database: process.env.DB_NAME,
   
-  ssl: {
-    minVersion: "TLSv1.2",
-    rejectUnauthorized: true,
-  },
+  ssl:
+    process.env.DB_SSL === "false"
+      ? undefined
+      : { minVersion: "TLSv1.2", rejectUnauthorized: true },
 });
 
 export default pool;
