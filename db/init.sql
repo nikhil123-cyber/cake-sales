@@ -31,3 +31,9 @@ INSERT INTO cake_sizes (id, label, price) VALUES
   (2, '400 g', 260.00);
 
 INSERT INTO units (name) VALUES ('St Peter'), ('Test Unit');
+
+CREATE TABLE notifications (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  message VARCHAR(255) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

@@ -1,5 +1,15 @@
 import pool from "../../../lib/db";
 
+async function addNotification(message) {
+  try {
+    await pool.execute("INSERT INTO notifications (message) VALUES (?)", [message]);
+  } catch (error) {
+    console.error("Notification error:", error);
+  }
+}
+
+
+
 export async function POST(request) {
   try {
     const body = await request.json();
@@ -25,6 +35,8 @@ export async function POST(request) {
   quantity800 > 50 ||
   (quantity400 === 0 && quantity800 === 0)
 ) {
+
+  
   return Response.json(
     { message: "Enter valid cake quantities" },
     { status: 400 }
@@ -81,7 +93,7 @@ VALUES (?, ?, ?, ?, ?, ?, ?)`,
     paid
   ]
 );
-
+await addNotification(`${buyerName}'s order was added ✅`);
     return Response.json({ message: "Order added" }, { status: 201 });
   } catch (error) {
     console.error("Order error:", error);
@@ -207,7 +219,7 @@ await pool.execute(
     orderId
   ]
 );
-
+await addNotification(`${cleanName}'s order was updated ✏️`);
 return Response.json(
   { message: "Order updated successfully" },
   { status: 200 }
@@ -236,7 +248,7 @@ export async function DELETE(request) {
     if (result.affectedRows === 0) {
       return Response.json({ message: "Order not found" }, { status: 404 });
     }
-
+await addNotification(`${found[0]?.buyer_name}'s order was deleted 🗑️`);
     return Response.json({ message: "Order deleted" });
   } catch (error) {
     console.error("Delete order error:", error);

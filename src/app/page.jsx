@@ -6,6 +6,7 @@ import BottomNav from "../components/BottomNav";
 import AddOrder from "../components/AddOrder";
 import OrdersList from "../components/OrdersList";
 import Summary from "../components/Summary";
+import NotificationBell from "../components/NotificationBell";
 
 export default function Home() {
   const [tab, setTab] = useState("add");
@@ -182,6 +183,7 @@ useEffect(() => {
       <p className="text-green-100 text-sm mt-1">
         Spreading joy, love and sweetness this Christmas.
       </p>
+      <NotificationBell />
     </div>
 
     {/* Right: logo + parish name */}
