@@ -10,6 +10,7 @@ import JSZip from "jszip";
 import "datatables.net-fixedcolumns-dt";
 import "datatables.net-fixedcolumns-dt/css";
 
+// eslint-disable-next-line react-hooks/rules-of-hooks
 DataTable.use(DT);
 DT.Buttons.jszip(JSZip);
 

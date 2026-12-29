@@ -120,6 +120,7 @@ export default function Home() {
       setCakeSizes(await sizeResponse.json());
     }
 
+     // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchOrders();
     loadData();
   }, []);
