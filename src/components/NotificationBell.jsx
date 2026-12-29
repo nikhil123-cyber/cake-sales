@@ -7,11 +7,12 @@ export default function NotificationBell() {
   const [seenId, setSeenId] = useState(0);
 
   useEffect(() => {
-    setSeenId(Number(localStorage.getItem("seenId") || 0));
+  
 
     async function load() {
       const res = await fetch("/api/notifications", { cache: "no-store" });
       if (res.ok) setItems(await res.json());
+      setSeenId(Number(localStorage.getItem("seenId") || 0));
     }
 
     load();
