@@ -22,6 +22,14 @@ export default function Home() {
   const [searchTerm, setSearchTerm] = useState("");
   const [paymentFilter, setPaymentFilter] = useState("all");
   const [unitFilter, setUnitFilter] = useState("");
+  const [notice, setNotice] = useState("");
+
+useEffect(() => {
+  if (!notice) return;
+  const timer = setTimeout(() => setNotice(""), 3000);
+  return () => clearTimeout(timer);
+}, [notice]);
+
 
  const filteredOrders = orders.filter((order) => {
   const matchesSearch = order.buyer_name
@@ -88,7 +96,7 @@ export default function Home() {
     const data = await response.json();
 
     if (response.ok) {
-      alert(
+      setNotice(
         wasEditing
           ? "Order updated successfully!"
           : "Order added successfully!"
@@ -139,6 +147,7 @@ export default function Home() {
   });
 
   if (response.ok) {
+    setNotice(`${order.buyer_name}'s order was marked paid 💰`);
     fetchOrders();
   } else {
     alert("Could not mark as paid");
@@ -151,6 +160,8 @@ export default function Home() {
     const response = await fetch(`/api/orders?id=${order.id}`, { method: "DELETE" });
 
     if (response.ok) {
+    setNotice(`${order.buyer_name}'s order was deleted 🗑️`);
+
       fetchOrders();
     } else {
       alert("Could not delete order");
@@ -235,6 +246,16 @@ export default function Home() {
       </div>
 
       <BottomNav tab={tab} setTab={setTab} />
+
+{notice && (
+  <div
+    role="status"
+    className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-max max-w-[90%] rounded-xl bg-[#174b35] text-white px-4 py-3 shadow-lg"
+  >
+    {notice}
+  </div>
+)}
+
     </main>
   );
 }
