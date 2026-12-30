@@ -1,7 +1,11 @@
 import pool from "../../../../lib/db";
 import { createBillsPdf } from "../../../../lib/bill";
+import { requireLogin } from "@/lib/session";
 
 export async function GET(request, { params }) {
+  const denied = await requireLogin(request);
+  if (denied) return denied;
+
   try {
     const { id } = await params;
     const orderId = Number(id);

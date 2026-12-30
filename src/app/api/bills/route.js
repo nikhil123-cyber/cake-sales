@@ -1,7 +1,11 @@
 import pool from "../../../lib/db";
 import { createBillsPdf } from "../../../lib/bill";
+import { requireLogin } from "@/lib/session";
 
 export async function GET(request) {
+  const denied = await requireLogin(request);
+  if (denied) return denied;
+
   try {
     const unit = new URL(request.url).searchParams.get("unit");
     const unitId = Number(unit);
