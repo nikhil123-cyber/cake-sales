@@ -9,6 +9,7 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "better-auth": "^1.7.32",
     "datatables.net-buttons-dt": "^4.1.4",
     "datatables.net-dt": "^3.1.8",
     "datatables.net-fixedcolumns-dt": "^6.1.2",

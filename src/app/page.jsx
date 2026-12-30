@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import { authClient } from "@/lib/auth-client";
 
 import { useEffect, useState } from "react";
 import BottomNav from "../components/BottomNav";
@@ -60,11 +61,17 @@ useEffect(() => {
   const totalAmount =
     Number(cake400?.price || 0) * quantity400 +
     Number(cake800?.price || 0) * quantity800;
-
+    
   async function fetchOrders() {
     const response = await fetch("/api/orders");
-    const data = await response.json();
-    setOrders(data);
+
+    if (response.status === 401) {
+      window.location.assign("/login");
+      return;
+    }
+    if (!response.ok) return;
+
+    setOrders(await response.json());
   }
 
   function resetForm() {
@@ -183,7 +190,18 @@ useEffect(() => {
       <p className="text-green-100 text-sm mt-1">
         Spreading joy, love and sweetness this Christmas.
       </p>
+      
       <NotificationBell />
+<button
+  onClick={async () => {
+    await authClient.signOut();
+    window.location.assign("/login");
+  }}
+  className="ml-4 text-sm underline"
+>
+  Log out
+</button>
+
     </div>
 
     {/* Right: logo + parish name */}

@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 
+
 export default function NotificationBell() {
   const [items, setItems] = useState([]);
   const [open, setOpen] = useState(false);

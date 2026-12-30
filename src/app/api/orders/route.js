@@ -1,4 +1,8 @@
 import pool from "../../../lib/db";
+import { requireLogin } from "@/lib/session";
+
+
+
 
 async function addNotification(message) {
   try {
@@ -11,6 +15,8 @@ async function addNotification(message) {
 
 
 export async function POST(request) {
+  const denied = await requireLogin(request);
+  if (denied) return denied;
   try {
     const body = await request.json();
     const buyerName = body.buyerName?.trim();
@@ -100,7 +106,9 @@ await addNotification(`${buyerName}'s order was added ✅`);
     return Response.json({ message: "Could not add order" }, { status: 500 });
   }
 }
-export async function GET() {
+export async function GET(request) {
+  const denied = await requireLogin(request);
+  if (denied) return denied;
   try {
    const [orders] = await pool.execute(
   `SELECT orders.*, units.name AS unit_name
@@ -120,6 +128,8 @@ export async function GET() {
   }
 }
 export async function PUT(request) {
+  const denied = await requireLogin(request);
+  if (denied) return denied;
   try {
     const body = await request.json();
 
@@ -235,6 +245,8 @@ return Response.json(
 }
 
 export async function DELETE(request) {
+   const denied = await requireLogin(request);
+  if (denied) return denied;
   try {
     const { searchParams } = new URL(request.url);
     const orderId = Number(searchParams.get("id"));

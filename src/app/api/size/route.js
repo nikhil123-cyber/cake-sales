@@ -1,4 +1,5 @@
 import pool from "../../../lib/db";
+import { requireLogin } from "@/lib/session";
 
 export async function GET() {
   try {
