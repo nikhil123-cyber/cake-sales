@@ -3,7 +3,7 @@ import { betterAuth } from "better-auth";
 
 export const auth = betterAuth({
   database: pool,
-  emailAndPassword: { enabled: true, disableSignUp: true },
+  emailAndPassword: { enabled: true, disableSignUp: false },
   rateLimit: {
     enabled: true,
     window: 60,   // general limit: 60 seconds

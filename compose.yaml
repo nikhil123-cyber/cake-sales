@@ -10,8 +10,8 @@ services:
       DB_PASSWORD: practice123
       DB_NAME: cakesales
       DB_SSL: "false"
-      APP_USER: admin
-      APP_PASSWORD: practice123
+      BETTER_AUTH_SECRET: 6Wv3/7y0wKxvQrlar51MWLKsSGxnMF8PkFBILEsf56w=
+      BETTER_AUTH_URL: http://localhost:3000
     depends_on:
       db:
         condition: service_healthy
