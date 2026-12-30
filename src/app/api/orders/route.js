@@ -243,6 +243,11 @@ export async function DELETE(request) {
       return Response.json({ message: "Invalid order id" }, { status: 400 });
     }
 
+    const [found] = await pool.execute(
+  "SELECT buyer_name FROM orders WHERE id = ?",
+  [orderId]
+);
+
     const [result] = await pool.execute("DELETE FROM orders WHERE id = ?", [orderId]);
 
     if (result.affectedRows === 0) {
